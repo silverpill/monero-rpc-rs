@@ -14,10 +14,12 @@ description = "RPC client for Monero daemon and wallet"
 anyhow = "1"
 chrono = { version = "0.4", default-features = false, features = ["serde"] }
 diqwest = { version = "3.2.0", default-features = false, optional = true }
-fixed-hash = "0.8"
+#fixed-hash = "0.8"
+fixed-hash = { package = "monero-fixed-hash", git = "https://github.com/silverpill/fixed-hash", rev = "fdead815246a25d2f5ec679fcf7f0ad3eb9eb458", default-features = false }
 hex = "0.4"
 jsonrpc-core = "18"
-monero = { version = "0.22", features = ["serde"] }
+#monero = { version = "0.22", features = ["serde"] }
+monero = { git = "https://github.com/silverpill/monero-rs", rev = "01cd7aa5978bf1cfb2e15aa15487441878670adf", features = ["serde"] }
 reqwest = { version = "0.13", default-features = false, features = ["json", "socks"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -26,7 +28,7 @@ uuid = { version = "1.1", features = ["v4"] }
 
 [dev-dependencies]
 # Async
-rand = "0.8.4"
+rand = "0.10.1"
 rustc-hex = "2.1"
 serde_test = "1.0"
 tokio = { version = "1.12.0", features = ["full"] }
@@ -42,11 +44,6 @@ rustls-tls-no-provider = ["reqwest/rustls-no-provider"]
 [package.metadata.docs.rs]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
-
-[lints.rust]
-# The warning comes from fixed-hash
-# https://github.com/paritytech/parity-common/commit/9ff9316a53d03e14c267aa6dcc45c478bfb2b12a
-unexpected_cfgs = "allow"
 
 [lints.clippy]
 unwrap_used = "warn"

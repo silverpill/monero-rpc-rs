@@ -14,10 +14,10 @@ use monero_rpc::{
 };
 
 fn get_random_name() -> String {
-    use rand::distributions::Alphanumeric;
-    use rand::{Rng, thread_rng};
+    use rand::distr::Alphanumeric;
+    use rand::{RngExt, rng};
 
-    thread_rng()
+    rng()
         .sample_iter(&Alphanumeric)
         .take(15)
         .map(char::from)
